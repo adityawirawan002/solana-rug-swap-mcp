@@ -4,6 +4,7 @@ Zero-dependency **Solana Rug-Shield & Jupiter Ultra V2 Swap** Model Context Prot
 
 - **Official MCP Registry:** `io.github.adityawirawan002/solana-rug-swap`
 - **Remote Streamable HTTP MCP:** `https://swap.monis.dpdns.org/mcp` (`/.well-known/mcp.json`)
+- **Live GitHub Pages Scanner:** [adityawirawan002.github.io/solana-rug-swap-mcp](https://adityawirawan002.github.io/solana-rug-swap-mcp/)
 - **Web Terminal:** [swap.monis.dpdns.org](https://swap.monis.dpdns.org)
 
 ## Features
