@@ -1,0 +1,53 @@
+{
+  "name": "@moni73/solana-rug-swap-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.adityawirawan002/solana-rug-swap",
+  "description": "Zero-dependency Solana SPL Rug-Shield token safety audit, Jupiter Ultra V2 swap quote & unsigned transaction builder MCP server and CLI (100% non-custodial).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Moni <adityawirawan002>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adityawirawan002/solana-rug-swap-mcp.git"
+  },
+  "homepage": "https://swap.monis.dpdns.org",
+  "bugs": {
+    "url": "https://github.com/adityawirawan002/solana-rug-swap-mcp/issues"
+  },
+  "keywords": [
+    "solana",
+    "jupiter",
+    "jupiter-ultra",
+    "rug-check",
+    "rug-shield",
+    "spl-token",
+    "swap",
+    "defi",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "cursor",
+    "non-custodial"
+  ],
+  "bin": {
+    "solana-rug-swap-mcp": "bin/solana-rug-swap-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/mcp.test.mjs",
+    "start": "node bin/solana-rug-swap-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

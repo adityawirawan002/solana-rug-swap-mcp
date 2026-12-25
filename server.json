@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.adityawirawan002/solana-rug-swap",
+  "title": "Solana Rug-Shield & Jupiter Ultra Swap MCP",
+  "description": "Zero-dep Solana SPL rug check, Jupiter Ultra V2 swap quotes & safe swap planner (non-custodial).",
+  "version": "1.0.0",
+  "websiteUrl": "https://swap.monis.dpdns.org",
+  "repository": {
+    "url": "https://github.com/adityawirawan002/solana-rug-swap-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@moni73/solana-rug-swap-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://swap.monis.dpdns.org/mcp"
+    }
+  ]
+}
