@@ -15,7 +15,7 @@ if (typeof setDefaultAutoSelectFamilyAttemptTimeout === "function") {
   }
 }
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 export const DEFAULT_BASE_URL = "https://swap.monis.dpdns.org";
 export const USER_AGENT = `solana-rug-swap-mcp/${VERSION}`;
 export const FEE_DISCLOSURE =

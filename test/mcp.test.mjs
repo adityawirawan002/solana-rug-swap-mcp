@@ -34,7 +34,7 @@ test("package.json and server.json align on name, version, mcpName, and Official
   const pkg = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
   const srv = JSON.parse(readFileSync(resolve(root, "server.json"), "utf8"));
   assert.equal(pkg.name, "@moni73/solana-rug-swap-mcp");
-  assert.equal(pkg.version, "1.0.0");
+  assert.equal(pkg.version, "1.0.1");
   assert.equal(pkg.mcpName, "io.github.adityawirawan002/solana-rug-swap");
   assert.equal(pkg.dependencies, undefined);
   assert.equal(srv.$schema, "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json");
