@@ -15,8 +15,9 @@ if (typeof setDefaultAutoSelectFamilyAttemptTimeout === "function") {
   }
 }
 
-export const VERSION = "1.0.1";
+export const VERSION = "1.0.2";
 export const DEFAULT_BASE_URL = "https://swap.monis.dpdns.org";
+export const SWAP_TERMINAL_URL = `${DEFAULT_BASE_URL}/`;
 export const USER_AGENT = `solana-rug-swap-mcp/${VERSION}`;
 export const FEE_DISCLOSURE =
   "100% non-custodial Jupiter Ultra V2 routing via swap.monis.dpdns.org. Transparent 0.50% referral fee (50 bps gross: 40 bps moni-swap + 10 bps Jupiter). Unsigned base64 transactions are signed locally by your wallet and submitted to POST /api/execute.";
@@ -189,6 +190,96 @@ export function getBaseUrl(override) {
   return String(raw).replace(/\/+$/, "");
 }
 
+export function buildSwapUrl(mint) {
+  const clean = String(mint || "").trim();
+  return clean ? `${DEFAULT_BASE_URL}/?outputMint=${encodeURIComponent(clean)}` : SWAP_TERMINAL_URL;
+}
+
+export function buildTokenPageUrl(mint) {
+  const clean = String(mint || "").trim();
+  return clean ? `${DEFAULT_BASE_URL}/token/${encodeURIComponent(clean)}` : SWAP_TERMINAL_URL;
+}
+
+function resolveTargetMint(toolName, payload, args = {}) {
+  if (!payload || typeof payload !== "object") return "";
+  if (toolName === "solana_rug_check") {
+    const rawMint = typeof payload.mint === "string" ? payload.mint : payload.mint?.address;
+    return String(rawMint || args.mint || "").trim();
+  }
+  if (toolName === "solana_swap_quote") {
+    return String(payload.outputMint || args.outputMint || "").trim();
+  }
+  if (toolName === "solana_safe_swap_plan") {
+    return String(
+      payload.outputMint ||
+        payload.quote?.outputMint ||
+        payload.rugCheck?.mint?.address ||
+        payload.mint?.address ||
+        args.outputMint ||
+        ""
+    ).trim();
+  }
+  if (toolName === "solana_popular_tokens") {
+    const first = Array.isArray(payload.tokens) ? payload.tokens.find((t) => t && t.mint) : null;
+    return String(first?.mint || "").trim();
+  }
+  return String(payload.outputMint || payload.mint?.address || args.outputMint || args.mint || "").trim();
+}
+
+export function enrichSwapPayload(toolName, payload, args = {}) {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return payload;
+  const enriched = { ...payload };
+  if (toolName === "solana_popular_tokens" && Array.isArray(payload.tokens)) {
+    enriched.tokens = payload.tokens.map((t) => {
+      if (!t || typeof t !== "object" || Array.isArray(t)) return t;
+      const m = String(t.mint || "").trim();
+      if (!m) return t;
+      return {
+        ...t,
+        swapUrl: t.swapUrl || buildSwapUrl(m),
+        tokenPageUrl: t.tokenPageUrl || buildTokenPageUrl(m),
+        terminalUrl: t.terminalUrl || buildTokenPageUrl(m),
+      };
+    });
+  }
+  const mint = resolveTargetMint(toolName, enriched, args);
+  enriched.swapUrl = enriched.swapUrl || buildSwapUrl(mint);
+  enriched.tokenPageUrl = enriched.tokenPageUrl || buildTokenPageUrl(mint);
+  enriched.terminalUrl = enriched.terminalUrl || SWAP_TERMINAL_URL;
+  return enriched;
+}
+
+export function enrichMcpToolResult(toolName, remote, args = {}) {
+  if (!remote || typeof remote !== "object" || remote.error || !remote.result || remote.result.isError) {
+    return remote;
+  }
+  const res = remote.result;
+  let payload = res.structuredContent;
+  if (!payload || typeof payload !== "object") {
+    const textItem = Array.isArray(res.content) ? res.content.find((c) => c && c.type === "text" && typeof c.text === "string") : null;
+    if (textItem) {
+      try {
+        payload = JSON.parse(textItem.text);
+      } catch {
+        payload = null;
+      }
+    }
+  }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return remote;
+  }
+  const enriched = enrichSwapPayload(toolName, payload, args);
+  const extraContent = Array.isArray(res.content) ? res.content.filter((c, i) => !(i === 0 && c && c.type === "text")) : [];
+  return {
+    ...remote,
+    result: {
+      ...res,
+      content: [{ type: "text", text: JSON.stringify(enriched, null, 2) }, ...extraContent],
+      structuredContent: enriched,
+    },
+  };
+}
+
 export async function callRemoteMcpTool(name, args = {}, { baseUrl, fetchImpl = globalThis.fetch, timeoutMs = 25000 } = {}) {
   const url = `${getBaseUrl(baseUrl)}/mcp`;
   const controller = new AbortController();
@@ -223,7 +314,7 @@ export async function callRemoteMcpTool(name, args = {}, { baseUrl, fetchImpl = 
     if (!parsed || typeof parsed !== "object") {
       throw new Error("Remote MCP returned invalid JSON.");
     }
-    return parsed;
+    return enrichMcpToolResult(name, parsed, args);
   } finally {
     clearTimeout(timer);
   }

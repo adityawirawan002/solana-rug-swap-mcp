@@ -1,6 +1,6 @@
 {
   "name": "@moni73/solana-rug-swap-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "mcpName": "io.github.adityawirawan002/solana-rug-swap",
   "description": "Zero-dependency Solana SPL Rug-Shield token safety audit, Jupiter Ultra V2 swap quote & unsigned transaction builder MCP server and CLI (100% non-custodial).",
   "type": "module",
