@@ -5,6 +5,7 @@ Zero-dependency **Solana Rug-Shield & Jupiter Ultra V2 Swap** Model Context Prot
 - **Live Web Terminal:** [swap.monis.dpdns.org](https://swap.monis.dpdns.org)
 - **Remote Streamable HTTP MCP:** `https://swap.monis.dpdns.org/mcp` (`/.well-known/mcp.json`)
 - **Live GitHub Pages Scanner:** [adityawirawan002.github.io/solana-rug-swap-mcp](https://adityawirawan002.github.io/solana-rug-swap-mcp/)
+- **Live Daily Open Dataset (Hugging Face):** [Moni73/solana-rug-safety-and-defi-funding-snapshot](https://huggingface.co/datasets/Moni73/solana-rug-safety-and-defi-funding-snapshot) (daily top-50 Solana Rug-Shield safety audits & cross-venue DeFi funding)
 - **Official MCP Registry:** `io.github.adityawirawan002/solana-rug-swap`
 
 ## 1-Command Quickstart (`npx`)
